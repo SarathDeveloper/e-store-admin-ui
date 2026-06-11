@@ -1,105 +1,135 @@
-// Enterprise Women's Fashion E-Commerce Mock Data
+// Enterprise Women's Fashion E-Commerce Mock Data (Chennai, Tamil Nadu focus)
 
-export const mockCategories = [
-    { id: "CAT-W01", name: "Ethnic Wear", slug: "ethnic-wear", parent: null, status: "Active", count: 1250 },
-    { id: "CAT-W02", name: "Kurta Sets", slug: "kurta-sets", parent: "CAT-W01", status: "Active", count: 450 },
-    { id: "CAT-W03", name: "Western Wear", slug: "western-wear", parent: null, status: "Active", count: 2100 },
-    { id: "CAT-W04", name: "Dresses & Jumpsuits", slug: "dresses-jumpsuits", parent: "CAT-W03", status: "Active", count: 850 },
-    { id: "CAT-W05", name: "Lingerie & Sleepwear", slug: "lingerie", parent: null, status: "Active", count: 640 },
-    { id: "CAT-W06", name: "Activewear", slug: "activewear", parent: null, status: "Active", count: 320 },
+export const mockProducts = [
+    {
+        id: "PRD-001",
+        title: "Royal Crimson Silk Saree",
+        price: 8999,
+        compareAtPrice: 12999,
+        sku: "SAR-01",
+        barcode: "8901234567890",
+        quantity: 15,
+        status: "Active",
+        category: "Sarees",
+        tags: ["Bridal", "Silk", "Traditional"],
+        isFeatured: true,
+        isNewArrival: false,
+        isBestSeller: true,
+        description: "A majestic crimson silk saree with intricate gold zari borders, perfect for grand occasions and bridal wear. Handcrafted with the finest silk for a regal drape.",
+        image: "/images/boutique/product-1.png",
+        options: [{ name: "Size", values: ["Free Size"] }]
+    },
+    {
+        id: "PRD-002",
+        title: "Purple Mysore Silk Saree",
+        price: 6499,
+        compareAtPrice: null,
+        sku: "SAR-02",
+        barcode: "8901234567891",
+        quantity: 8,
+        status: "Active",
+        category: "Sarees",
+        tags: ["Silk", "Formal"],
+        isFeatured: false,
+        isNewArrival: false,
+        isBestSeller: false,
+        description: "Elegant Mysore silk saree in a rich purple hue, known for its light weight and smooth texture. A timeless choice for formal events.",
+        image: "/images/boutique/product-2.png",
+        options: [{ name: "Size", values: ["Free Size"] }]
+    },
+    {
+        id: "PRD-003",
+        title: "Emerald Banarasi Saree",
+        price: 11999,
+        compareAtPrice: 15999,
+        sku: "SAR-03",
+        barcode: "8901234567892",
+        quantity: 2, // Low stock
+        status: "Active",
+        category: "Sarees",
+        tags: ["Bridal", "Banarasi", "Green"],
+        isFeatured: true,
+        isNewArrival: true,
+        isBestSeller: false,
+        description: "Opulent Banarasi saree in emerald green, featuring traditional floral motifs and heavy gold weave. A masterpiece of Indian craftsmanship.",
+        image: "/images/boutique/product-3.png",
+        options: [{ name: "Size", values: ["Free Size"] }]
+    }
 ];
 
-export const mockBrands = [
-    { id: "BRD-01", name: "Biba", logo: "/hero-tailor.png", status: "Active", products: 450 },
-    { id: "BRD-02", name: "W for Woman", logo: "/hero-tailor.png", status: "Active", products: 380 },
-    { id: "BRD-03", name: "H&M", logo: "/hero-tailor.png", status: "Active", products: 1200 },
-    { id: "BRD-04", name: "Zara", logo: "/hero-tailor.png", status: "Active", products: 890 },
-    { id: "BRD-05", name: "Mango", logo: "/hero-tailor.png", status: "Active", products: 420 },
+export const mockCategories = [
+    { id: "CAT-W01", name: "Sarees", slug: "sarees", parent: null, status: "Active", count: 1250, description: "Traditional & Modern Sarees", icon: "Image" },
+    { id: "CAT-W02", name: "Silk Sarees", slug: "silk-sarees", parent: "CAT-W01", status: "Active", count: 450, description: "Kanchipuram, Banarasi Silk", icon: "Image" },
+    { id: "CAT-W03", name: "Kurtis", slug: "kurtis", parent: null, status: "Active", count: 2100, description: "Everyday & Festive Kurtis", icon: "Image" },
+    { id: "CAT-W04", name: "Salwar Sets", slug: "salwar-sets", parent: null, status: "Active", count: 850, description: "Complete sets with Dupatta", icon: "Image" },
+    { id: "CAT-W05", name: "Western Wear", slug: "western-wear", parent: null, status: "Active", count: 640, description: "Dresses, Tops, Jumpsuits", icon: "Image" },
+    { id: "CAT-W06", name: "Bridal Collections", slug: "bridal-collections", parent: null, status: "Active", count: 320, description: "Exclusive Wedding Attire", icon: "Image" },
+    { id: "CAT-W07", name: "Accessories", slug: "accessories", parent: null, status: "Active", count: 500, description: "Jewelry, Bags", icon: "Image" },
 ];
 
 export const mockCustomers = [
-    { id: "CUS-8091", name: "Priya Sharma", email: "priya.sharma@example.com", phone: "+91 98765 43210", orders: 24, totalSpent: 124500, status: "Platinum", joined: "2023-01-15", clv: 180000, churnRisk: "Low", lastActive: "2 hours ago" },
-    { id: "CUS-8092", name: "Ananya Desai", email: "ananya.d@example.com", phone: "+91 99887 76655", orders: 2, totalSpent: 4500, status: "Silver", joined: "2025-11-22", clv: 4500, churnRisk: "High", lastActive: "4 months ago" },
-    { id: "CUS-8093", name: "Meera Reddy", email: "meera.reddy@example.com", phone: "+91 91234 56789", orders: 8, totalSpent: 38000, status: "Gold", joined: "2024-06-10", clv: 45000, churnRisk: "Medium", lastActive: "2 weeks ago" },
-    { id: "CUS-8094", name: "Sarah Khan", email: "sarah.k@example.com", phone: "+91 98412 10987", orders: 45, totalSpent: 210000, status: "Platinum", joined: "2022-08-05", clv: 300000, churnRisk: "Low", lastActive: "Just now" },
+    { id: "CUS-8091", name: "Priya Sharma", email: "priya.sharma@example.com", phone: "+91 98765 43210", address: "Anna Nagar, Chennai", orders: 24, totalSpent: 124500, status: "Platinum", joined: "2023-01-15", clv: 180000, churnRisk: "Low", lastActive: "2 hours ago", wishlistCount: 15, cartActivity: "High" },
+    { id: "CUS-8092", name: "Ananya Desai", email: "ananya.d@example.com", phone: "+91 99887 76655", address: "T. Nagar, Chennai", orders: 2, totalSpent: 4500, status: "Silver", joined: "2025-11-22", clv: 4500, churnRisk: "High", lastActive: "4 months ago", wishlistCount: 2, cartActivity: "Low" },
+    { id: "CUS-8093", name: "Meera Reddy", email: "meera.reddy@example.com", phone: "+91 91234 56789", address: "Adyar, Chennai", orders: 8, totalSpent: 38000, status: "Gold", joined: "2024-06-10", clv: 45000, churnRisk: "Medium", lastActive: "2 weeks ago", wishlistCount: 8, cartActivity: "Medium" },
+    { id: "CUS-8094", name: "Sarah Khan", email: "sarah.k@example.com", phone: "+91 98412 10987", address: "Velachery, Chennai", orders: 45, totalSpent: 210000, status: "Platinum", joined: "2022-08-05", clv: 300000, churnRisk: "Low", lastActive: "Just now", wishlistCount: 25, cartActivity: "High" },
+    { id: "CUS-8095", name: "Kavitha M", email: "kavitha.m@example.com", phone: "+91 97890 12345", address: "OMR, Chennai", orders: 12, totalSpent: 65000, status: "Gold", joined: "2024-01-12", clv: 85000, churnRisk: "Low", lastActive: "1 day ago", wishlistCount: 10, cartActivity: "Medium" },
 ];
 
 export const mockOrders = [
-    { id: "ORD-9901", customer: "Priya Sharma", date: "2026-06-09", items: 3, total: 8450, status: "Packed", payment: "UPI", timeline: ["Placed", "Confirmed", "Packed"] },
-    { id: "ORD-9902", customer: "Sarah Khan", date: "2026-06-09", items: 1, total: 2999, status: "Shipped", payment: "Credit Card", timeline: ["Placed", "Confirmed", "Packed", "Shipped"] },
-    { id: "ORD-9903", customer: "Meera Reddy", date: "2026-06-08", items: 2, total: 4500, status: "Delivered", payment: "Net Banking", timeline: ["Placed", "Confirmed", "Packed", "Shipped", "Delivered"] },
-    { id: "ORD-9904", customer: "Ananya Desai", date: "2026-06-05", items: 1, total: 1200, status: "Returned", payment: "COD", timeline: ["Placed", "Confirmed", "Packed", "Shipped", "Delivered", "Return Requested", "Returned"] },
+    { id: "ORD-9901", customer: "Priya Sharma", date: "2026-06-09", items: 3, total: 8450, status: "Packed", payment: "UPI", timeline: ["Pending", "Confirmed", "Packed"] },
+    { id: "ORD-9902", customer: "Sarah Khan", date: "2026-06-09", items: 1, total: 2999, status: "Shipped", payment: "Credit Card", timeline: ["Pending", "Confirmed", "Packed", "Shipped"] },
+    { id: "ORD-9903", customer: "Meera Reddy", date: "2026-06-08", items: 2, total: 4500, status: "Delivered", payment: "Net Banking", timeline: ["Pending", "Confirmed", "Packed", "Shipped", "Out For Delivery", "Delivered"] },
+    { id: "ORD-9904", customer: "Ananya Desai", date: "2026-06-05", items: 1, total: 1200, status: "Returned", payment: "COD", timeline: ["Pending", "Confirmed", "Packed", "Shipped", "Delivered", "Cancelled", "Returned"] },
+    { id: "ORD-9905", customer: "Kavitha M", date: "2026-06-10", items: 5, total: 15400, status: "Pending", payment: "UPI", timeline: ["Pending"] },
 ];
 
 export const mockCoupons = [
     { id: "CPN-001", code: "SUMMER50", type: "Percentage", value: "50%", expiry: "2026-07-31", usageLimit: 5000, used: 4250, status: "Active" },
     { id: "CPN-002", code: "FESTIVE1000", type: "Fixed", value: "₹1000", expiry: "2026-10-15", usageLimit: 1000, used: 890, status: "Active" },
-    { id: "CPN-003", code: "FREESHIP-PREMIUM", type: "Free Shipping", value: "N/A", expiry: "2026-12-31", usageLimit: 10000, used: 2500, status: "Active" },
+    { id: "CPN-003", code: "CHENNAISILKS", type: "Percentage", value: "20%", expiry: "2026-12-31", usageLimit: 10000, used: 2500, status: "Active" },
 ];
 
 export const mockReviews = [
-    { id: "REV-101", product: "Zara Floral Maxi Dress", customer: "Priya Sharma", rating: 5, comment: "The fit is absolutely perfect! The fabric falls beautifully.", date: "2026-06-08", status: "Approved" },
-    { id: "REV-102", product: "Biba Anarkali Suit", customer: "Meera Reddy", rating: 4, comment: "Color is slightly darker than the picture, but quality is good.", date: "2026-06-07", status: "Approved" },
-    { id: "REV-103", product: "H&M Ribbed Crop Top", customer: "Ananya Desai", rating: 2, comment: "Shrunk after one wash. Not happy with the material.", date: "2026-06-05", status: "Pending" },
+    { id: "REV-101", product: "Kanchipuram Silk Saree - Red", customer: "Priya Sharma", rating: 5, comment: "The quality is absolutely perfect! The color is stunning.", date: "2026-06-08", status: "Approved" },
+    { id: "REV-102", product: "Anarkali Kurta Set", customer: "Meera Reddy", rating: 4, comment: "Color is slightly darker than the picture, but quality is good.", date: "2026-06-07", status: "Approved" },
+    { id: "REV-103", product: "Western Floral Dress", customer: "Ananya Desai", rating: 2, comment: "Shrunk after one wash. Not happy with the material.", date: "2026-06-05", status: "Pending" },
 ];
 
 export const mockBanners = [
-    { id: "BAN-01", title: "End of Reason Sale", type: "Hero Banner", placement: "Homepage Top", image: "/hero-tailor.png", link: "/eors-sale", status: "Active", clicks: 45000, conversion: "4.2%" },
-    { id: "BAN-02", title: "Festive Collection '26", type: "Carousel", placement: "Homepage Middle", image: "/hero-tailor.png", link: "/festive", status: "Scheduled", clicks: 0, conversion: "0%" },
+    { id: "BAN-01", title: "Aadi Sale - Up to 50% Off", subtitle: "Grab the best silk sarees", type: "Hero Banner", placement: "Homepage Top", image: "/hero-tailor.png", link: "/aadi-sale", status: "Active", clicks: 45000, conversion: "4.2%", position: 1, cta: "Shop Now", startDate: "2026-07-01", endDate: "2026-08-15" },
+    { id: "BAN-02", title: "Festive Collection '26", subtitle: "New arrivals in Kurtis & Sets", type: "Carousel", placement: "Homepage Middle", image: "/hero-tailor.png", link: "/festive", status: "Scheduled", clicks: 0, conversion: "0%", position: 2, cta: "Explore", startDate: "2026-09-01", endDate: "2026-11-15" },
 ];
-
-export const mockRoles = [
-    { id: "ROL-1", name: "Super Admin", users: 2, permissions: ["All Access"] },
-    { id: "ROL-2", name: "Marketing Manager", users: 4, permissions: ["Banners", "Coupons", "Analytics", "Customers"] },
-    { id: "ROL-3", name: "Inventory Specialist", users: 6, permissions: ["Products", "Stock Ledger", "Purchase Orders"] },
-    { id: "ROL-4", name: "Customer Support", users: 15, permissions: ["Orders", "Returns", "Reviews", "Customers"] },
-];
-
-export const mockSettings = {
-    storeName: "E-Store",
-    email: "support@fashionstore.com",
-    phone: "+91 1800 123 4567",
-    address: "Fashion Hub, DLF Cyber City, Gurugram, 122002",
-    currency: "INR (₹)",
-    taxRate: 12,
-};
 
 export const dashboardAnalytics = {
     // Executive KPIs
     grossRevenue: 12500000,
-    netRevenue: 10800000,
-    revenueGrowth: 15.4,
     totalOrders: 45000,
-    averageOrderValue: 2400,
-    conversionRate: 3.2,
-    cartAbandonment: 68.5,
-    returningCustomerRate: 42.8,
-    refundRate: 8.2,
-    
-    // Inventory Insights
+    totalCustomers: 12000,
+    productsCount: 3450,
+    activeCoupons: 12,
     lowStockItems: 124,
-    outOfStockItems: 45,
-    inventoryValue: 8500000,
 
-    // Real-time
-    liveVisitors: 1245,
-    activeCarts: 890,
-    ordersToday: 412,
-    revenueToday: 985000,
-
-    weeklyReport: [
-        { day: "Sun", customers: 15000, revenue: 1200000, orders: 450 },
-        { day: "Mon", customers: 12000, revenue: 950000, orders: 380 },
-        { day: "Tue", customers: 13500, revenue: 1050000, orders: 410 },
-        { day: "Wed", customers: 14000, revenue: 1100000, orders: 425 },
-        { day: "Thu", customers: 16000, revenue: 1350000, orders: 510 },
-        { day: "Fri", customers: 22000, revenue: 1800000, orders: 720 },
-        { day: "Sat", customers: 28000, revenue: 2450000, orders: 980 },
+    // Charts
+    salesOverview: [
+        { month: "Jan", sales: 850000 },
+        { month: "Feb", sales: 900000 },
+        { month: "Mar", sales: 1100000 },
+        { month: "Apr", sales: 1250000 },
+        { month: "May", sales: 1500000 },
+        { month: "Jun", sales: 1800000 },
     ],
-    salesByArea: [
-        { area: "Delhi NCR", sales: 4500000, growth: 12.5, icon: "🏛️" },
-        { area: "Mumbai", sales: 3800000, growth: 15.8, icon: "🏢" },
-        { area: "Bangalore", sales: 2900000, growth: 22.4, icon: "💻" },
-        { area: "Chennai", sales: 1300000, growth: 8.2, icon: "🏖️" },
-    ]
+    categorySales: [
+        { name: "Sarees", value: 45 },
+        { name: "Kurtis", value: 25 },
+        { name: "Western Wear", value: 15 },
+        { name: "Salwar Sets", value: 10 },
+        { name: "Accessories", value: 5 },
+    ],
+    topProducts: [
+        { name: "Kanchipuram Pure Silk", sales: 450, revenue: 1125000 },
+        { name: "Cotton Anarkali Set", sales: 320, revenue: 480000 },
+        { name: "Chiffon Floral Saree", sales: 280, revenue: 420000 },
+        { name: "Georgette Maxi Dress", sales: 210, revenue: 315000 },
+        { name: "Banarasi Silk Saree", sales: 190, revenue: 760000 },
+    ],
 };

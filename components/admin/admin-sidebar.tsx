@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import {
     LayoutDashboard, ShoppingBag, Users, Ticket, LayoutGrid, CreditCard, Award,
     PlusCircle, Image as ImageIcon, List, Star, ShieldCheck, Settings, LogOut,
-    ShoppingCart, ExternalLink, Store, Megaphone, Package, FileText
+    ShoppingCart, ExternalLink, Store, Megaphone, Package, FileText, X
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAdmin } from "@/context/AdminContext";
@@ -16,35 +16,25 @@ const menuGroups = [
         label: "Main menu",
         items: [
             { icon: LayoutDashboard, label: "Dashboard", href: "/admin/dashboard" },
-            { icon: ShoppingBag, label: "Order Management", href: "/admin/orders" },
+            { icon: ShoppingBag, label: "Orders", href: "/admin/orders" },
             { icon: Users, label: "Customers", href: "/admin/customers" },
-            { icon: CreditCard, label: "Transaction", href: "/admin/transaction" },
+            { icon: LayoutGrid, label: "Categories", href: "/admin/categories" },
         ]
     },
     {
-        label: "Product & Inventory",
+        label: "Catalog",
         items: [
-            { icon: PlusCircle, label: "Add Products", href: "/admin/products/add" },
-            { icon: List, label: "Product List", href: "/admin/products" },
-            { icon: LayoutGrid, label: "Categories", href: "/admin/categories" },
-            { icon: Package, label: "Inventory Ledger", href: "/admin/inventory" },
+            { icon: List, label: "Products", href: "/admin/products" },
             { icon: Star, label: "Reviews", href: "/admin/reviews" },
         ]
     },
     {
-        label: "Growth",
+        label: "Growth & Content",
         items: [
-            { icon: Megaphone, label: "Marketing CMS", href: "/admin/marketing" },
-            { icon: Ticket, label: "Coupon Code", href: "/admin/coupons" },
-            { icon: Award, label: "Brand", href: "/admin/brands" },
-            { icon: FileText, label: "Reports", href: "/admin/reports" },
-        ]
-    },
-    {
-        label: "System",
-        items: [
-            { icon: ShieldCheck, label: "Admin role", href: "/admin/roles" },
-            { icon: Settings, label: "Control Authority", href: "/admin/settings" },
+            { icon: ImageIcon, label: "Banners", href: "/admin/banners" },
+            { icon: FileText, label: "Content", href: "/admin/content" },
+            { icon: Ticket, label: "Coupons", href: "/admin/coupons" },
+            { icon: Megaphone, label: "Notifications", href: "/admin/notifications" },
         ]
     }
 ];
@@ -58,32 +48,38 @@ export default function AdminSidebar() {
         <>
             {isSidebarOpen && (
                 <div
-                    className="fixed inset-0 bg-black/20 z-40 md:hidden"
+                    className="fixed inset-0 z-40 bg-black/20 backdrop-blur-[1px] md:hidden"
                     onClick={() => setSidebarOpen(false)}
                 />
             )}
 
             <aside className={cn(
-                "w-64 bg-primary border-r border-primary/20 h-screen fixed left-0 top-0 flex flex-col z-50 transition-transform duration-300 ease-in-out md:translate-x-0",
-                isSidebarOpen ? "translate-x-0" : "-translate-x-full"
+                "fixed inset-y-0 left-0 z-50 flex h-dvh w-[82vw] max-w-[19rem] flex-col border-r border-primary/20 bg-primary shadow-2xl transition-transform duration-300 ease-in-out md:w-64 md:max-w-none md:translate-x-0 md:shadow-none",
+                isSidebarOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
             )}>
-                {/* Logo Section */}
-                <div className="h-20 flex items-center px-6">
+                <div className="flex h-16 items-center justify-between px-4 sm:px-5 md:h-20 md:px-6">
                     <div className="flex items-center gap-3 w-full">
-                        <div className="bg-white/10 p-2 rounded-xl">
-                            <Store className="w-5 h-5 text-white" />
+                        <div className="rounded-xl bg-white/10 p-2">
+                            <Store className="h-5 w-5 text-white" />
                         </div>
-                        <h1 className="text-xl font-bold text-white tracking-tight">
+                        <h1 className="text-lg font-bold tracking-tight text-white sm:text-xl">
                             E-Store
                         </h1>
                     </div>
+                    <button
+                        type="button"
+                        onClick={() => setSidebarOpen(false)}
+                        className="rounded-full p-2 text-white/70 transition-colors hover:bg-white/10 md:hidden"
+                        aria-label="Close sidebar"
+                    >
+                        <X className="h-5 w-5" />
+                    </button>
                 </div>
 
-                {/* Navigation */}
-                <nav className="grow w-full px-4 overflow-y-auto space-y-6 pb-6 custom-scrollbar">
+                <nav className="grow w-full space-y-5 overflow-y-auto px-3 pb-5 sm:px-4 custom-scrollbar">
                     {menuGroups.map((group, gIdx) => (
                         <div key={gIdx} className="space-y-1">
-                            <p className="px-4 text-[11px] font-medium text-white/50 mb-3">
+                            <p className="mb-3 px-3 text-[11px] font-medium text-white/50 sm:px-4">
                                 {group.label}
                             </p>
                             {group.items.map((item) => {
@@ -94,13 +90,13 @@ export default function AdminSidebar() {
                                         href={item.href}
                                         onClick={() => setSidebarOpen(false)}
                                         className={cn(
-                                            "flex items-center gap-3 px-4 py-2.5 rounded-lg transition-colors text-sm font-medium group",
+                                            "group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors sm:px-4",
                                             isActive
                                                 ? "bg-white text-primary shadow-sm"
                                                 : "text-white/70 hover:bg-white/10 hover:text-white"
                                         )}
                                     >
-                                        <item.icon className={cn("w-4 h-4 transition-colors", isActive ? "text-primary" : "text-white/60 group-hover:text-white")} />
+                                        <item.icon className={cn("h-4 w-4 transition-colors", isActive ? "text-primary" : "text-white/60 group-hover:text-white")} />
                                         {item.label}
                                     </Link>
                                 );
@@ -109,27 +105,26 @@ export default function AdminSidebar() {
                     ))}
                 </nav>
 
-                {/* Bottom Profile Section */}
-                <div className="p-4 border-t border-white/10 space-y-2">
-                    <div className="flex items-center justify-between p-2 hover:bg-white/5 rounded-lg cursor-pointer transition-colors group">
+                <div className="space-y-2 border-t border-white/10 p-3 sm:p-4">
+                    <div className="group flex cursor-pointer items-center justify-between rounded-lg p-2 transition-colors hover:bg-white/5">
                         <div className="flex items-center gap-3">
-                            <div className="w-9 h-9 rounded-full bg-white/20 overflow-hidden relative border border-white/10">
+                            <div className="relative h-9 w-9 overflow-hidden rounded-full border border-white/10 bg-white/20">
                                 <Image src="/hero-tailor.png" alt="Profile" fill className="object-cover" />
                             </div>
                             <div className="flex flex-col">
-                                <span className="text-sm font-bold text-white leading-tight">Admin Manager</span>
-                                <span className="text-[10px] text-white/50 uppercase tracking-wider font-bold">E-Store</span>
+                                <span className="text-sm font-bold leading-tight text-white">Admin Manager</span>
+                                <span className="text-[10px] font-bold uppercase tracking-wider text-white/50">E-Store</span>
                             </div>
                         </div>
-                        <LogOut className="w-4 h-4 text-white/40 group-hover:text-white" />
+                        <LogOut className="h-4 w-4 text-white/40 group-hover:text-white" />
                     </div>
                     
-                    <button className="w-full flex items-center justify-between px-4 py-2.5 bg-white/5 border border-white/10 rounded-lg text-sm font-medium text-white/80 hover:bg-white/10 transition-colors shadow-sm">
+                    <button className="flex w-full items-center justify-between rounded-lg border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-medium text-white/80 shadow-sm transition-colors hover:bg-white/10">
                         <div className="flex items-center gap-2">
-                            <LayoutGrid className="w-4 h-4 text-white/70" />
+                            <LayoutGrid className="h-4 w-4 text-white/70" />
                             Your Shop
                         </div>
-                        <ExternalLink className="w-4 h-4 text-white/40" />
+                        <ExternalLink className="h-4 w-4 text-white/40" />
                     </button>
                 </div>
             </aside>

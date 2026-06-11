@@ -1,7 +1,7 @@
 "use client";
 import AdminSidebar from "@/components/admin/admin-sidebar";
 import AdminNav from "@/components/admin/admin-nav";
-import { AdminProvider, useAdmin } from "@/context/AdminContext";
+import { Providers } from "@/context/Providers";
 
 export default function AdminLayout({
     children,
@@ -9,22 +9,22 @@ export default function AdminLayout({
     children: React.ReactNode;
 }) {
     return (
-        <AdminProvider>
+        <Providers>
             <AdminContent>{children}</AdminContent>
-        </AdminProvider>
+        </Providers>
     );
 }
 
 function AdminContent({ children }: { children: React.ReactNode }) {
-    const { isSidebarOpen } = useAdmin();
-
     return (
-        <div className="min-h-screen bg-[#fcfcfc] flex relative overflow-x-hidden">
+        <div className="min-h-dvh bg-[#fcfcfc] flex relative overflow-x-hidden">
             <AdminSidebar />
-            <div className={`grow flex flex-col h-screen overflow-y-auto transition-all duration-300 ${isSidebarOpen ? 'md:ml-64' : 'ml-0 md:ml-64'}`}>
+            <div className="flex min-w-0 flex-1 flex-col md:ml-64">
                 <AdminNav />
-                <main className="p-4 md:p-8">
-                    {children}
+                <main className="flex-1 px-4 py-4 sm:px-6 lg:px-8 lg:py-6">
+                    <div className="mx-auto w-full max-w-[1600px]">
+                        {children}
+                    </div>
                 </main>
             </div>
         </div>
